@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VoiceForge AI — Text to Speech &amp; Voice Cloning</title>
+<meta name="description" content="Turn text into natural speech with 300+ free voices in 75 languages. No card, no key — just type, pick a voice and generate. VoiceForge AI is an independent service.">
+<style>
+:root{
+  --bg:#050508; --bg2:#0b0b12; --card:#121218; --card2:#17171f; --border:#26262e;
+  --text:#f4f4f6; --muted:#a1a1aa; --muted2:#71717a;
+  --grad:linear-gradient(135deg,#ff6a3d,#ec4899 55%,#8b5cf6);
+  --orange:#ff6a3d; --pink:#ec4899; --purple:#8b5cf6; --blue:#3b82f6; --gold:#f59e0b;
+  --green:#22c55e; --red:#ef4444;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(600px 400px at 8% -5%, rgba(255,106,61,.22), transparent 60%),
+    radial-gradient(700px 450px at 95% 0%, rgba(139,92,246,.20), transparent 60%),
+    radial-gradient(500px 400px at 85% 100%, rgba(236,72,153,.10), transparent 60%);}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;position:relative;z-index:1}
+.eyebrow{color:var(--orange);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+h1{font-size:56px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+h2{font-size:40px;line-height:1.15;font-weight:800;letter-spacing:-.02em}
+h3{font-size:20px;font-weight:700}
+.sub{color:var(--muted);font-size:17px;line-height:1.6}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 24px;font-size:15px;font-weight:700;color:#fff;background:var(--grad);box-shadow:0 8px 30px rgba(236,72,153,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 36px rgba(236,72,153,.45)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.btn.outline{background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--text);box-shadow:none}
+.btn.white{background:#fff;color:#09090b;box-shadow:none}
+.btn.small{padding:9px 16px;font-size:13px;border-radius:9px}
+.btn.block{width:100%}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px}
+.muted{color:var(--muted)} .tiny{font-size:12px;color:var(--muted2);line-height:1.6}
+.center{text-align:center}
+section{padding:72px 0}
+.sec-head{max-width:720px;margin:0 auto 44px;text-align:center}
+.sec-head h2{margin:10px 0 12px}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(5,5,8,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.head-in{max-width:1200px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo-mark{width:36px;height:36px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex:none}
+.logo-name{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.logo-name b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+nav.main{display:flex;gap:22px;margin-left:18px;flex:1;overflow-x:auto;scrollbar-width:none}
+nav.main a{color:var(--muted);font-size:14px;font-weight:600;white-space:nowrap}
+nav.main a:hover{color:var(--text)}
+.head-btns{display:flex;gap:10px;align-items:center;flex:none}
+.head-btns .btn{padding:9px 16px;font-size:13px}
+.userchip{display:none;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.userchip b{color:var(--text)}
+/* hero */
+.hero{padding:88px 0 64px;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,106,61,.10);border:1px solid rgba(255,106,61,.35);color:#ffb59e;font-size:13px;font-weight:600;padding:7px 14px;border-radius:999px}
+.hero h1{margin:22px auto 18px;max-width:820px}
+.hero .sub{max-width:640px;margin:0 auto 30px}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.wave{display:flex;gap:4px;justify-content:center;align-items:flex-end;height:44px;margin-top:44px}
+.wave i{width:5px;border-radius:3px;background:var(--grad);animation:wv 1.1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:10px}50%{height:42px}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px 20px;text-align:center}
+.stat b{display:block;font-size:36px;font-weight:800;letter-spacing:-.02em}
+.stat span{color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;background:var(--bg2)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:mq 26s linear infinite;white-space:nowrap;color:var(--muted);font-weight:700;font-size:15px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* model cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.model h3{margin:12px 0 8px}
+.badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;padding:4px 10px;border-radius:6px;background:rgba(255,106,61,.14);color:#ffb59e}
+.badge.blue{background:rgba(59,130,246,.16);color:#93c5fd}
+.model ul{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--muted);font-size:15px}
+.model ul li::before{content:"✓ ";color:var(--green);font-weight:700}
+/* demo */
+.demo-box{max-width:820px;margin:0 auto}
+.demo-box textarea,.studio textarea{width:100%;min-height:130px;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:12px;padding:14px;font-size:15px;resize:vertical;outline:none}
+.demo-box textarea:focus,.studio textarea:focus{border-color:var(--pink)}
+.counter{text-align:right;font-size:12px;color:var(--muted);margin-top:6px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 6px}
+.field select,.field input[type=text],.field input[type=password]{width:100%;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px;outline:none}
+.field select:focus,.field input:focus{border-color:var(--pink)}
+audio{width:100%;margin-top:12px}
+.status{margin-top:12px;font-size:14px;min-height:22px}
+.status.err{color:#fca5a5}.status.ok{color:#86efac}
+/* features */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat h3{margin:10px 0 8px}
+.feat p{color:var(--muted);font-size:15px}
+.feat .go{margin-top:14px;display:inline-block;font-weight:700;font-size:14px;color:#fff}
+.feat .go span{color:var(--pink)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{position:relative}
+.stepnum{width:46px;height:46px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:800;margin-bottom:16px}
+/* pricing */
+.toggle{display:inline-flex;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:5px;gap:5px;margin-bottom:36px}
+.toggle button{background:transparent;border:0;color:var(--muted);font-size:14px;font-weight:700;padding:9px 20px;border-radius:9px}
+.toggle button.active{background:#fff;color:#09090b}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;display:flex;flex-direction:column}
+.plan.pop{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.plan.elite{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.plan h3{font-size:18px}
+.plan .price{font-size:34px;font-weight:800;margin:10px 0 2px}
+.plan .price small{font-size:14px;color:var(--muted);font-weight:600}
+.plan ul{list-style:none;margin:16px 0 20px;display:grid;gap:8px;color:var(--muted);font-size:13.5px;flex:1}
+.plan ul li b{color:var(--text)}
+.plan ul li::before{content:"✓ ";color:var(--green);font-weight:700}
+.plan ul li.off{opacity:.45}
+.plan ul li.off::before{content:"✕ ";color:var(--red)}
+.plan .tag{font-size:11px;font-weight:800;letter-spacing:.1em;padding:4px 10px;border-radius:6px;background:rgba(59,130,246,.18);color:#93c5fd;align-self:flex-start}
+.plan .tag.gold{background:rgba(245,158,11,.18);color:#fcd34d}
+/* tools */
+.tool-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.tool h3{font-size:16px;margin-bottom:6px}
+.tool p{color:var(--muted);font-size:13.5px}
+.tool .pill2{display:inline-block;font-size:11px;font-weight:700;color:var(--pink);margin-top:12px}
+/* reviews */
+.rev{max-width:760px;margin:0 auto;text-align:center}
+.rev .stars{color:#fbbf24;font-size:20px;letter-spacing:4px}
+.rev blockquote{font-size:22px;font-weight:600;line-height:1.5;margin:18px 0}
+.rev .who{color:var(--muted);font-size:14px}
+.rev-nav{display:flex;gap:10px;justify-content:center;margin-top:24px}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-item button{width:100%;background:none;border:0;color:var(--text);text-align:left;font-size:16px;font-weight:700;padding:18px 20px;display:flex;justify-content:space-between;gap:12px}
+.faq-item .ans{display:none;padding:0 20px 18px;color:var(--muted);font-size:15px}
+.faq-item.open .ans{display:block}
+/* cta + footer */
+.cta{background:var(--grad);border-radius:24px;padding:56px 32px;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:rgba(255,255,255,.85);margin:12px auto 26px;max-width:560px}
+.cta .btn.white{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.cta .btn.outline{border-color:rgba(255,255,255,.5);color:#fff}
+footer{border-top:1px solid var(--border);padding:44px 0 28px;background:var(--bg2)}
+.foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot-grid a{display:block;color:var(--muted);font-size:14px;margin-top:9px}
+.foot-grid a:hover{color:var(--text)}
+.foot-note{margin-top:32px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted2);line-height:1.7}
+/* whatsapp float */
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+/* views */
+.view{display:none}
+.view.active{display:block}
+/* dashboard */
+.dash{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+.side{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:12px;position:sticky;top:84px}
+.side button{display:block;width:100%;text-align:left;background:none;border:0;color:var(--muted);font-size:14px;font-weight:600;padding:11px 12px;border-radius:9px}
+.side button.active{background:var(--card2);color:var(--text)}
+.side button:hover{color:var(--text)}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;margin-bottom:20px}
+.panel h2{font-size:21px;margin-bottom:6px}
+.panel h3{font-size:16px;margin:18px 0 8px}
+.voices-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.voice{border:1px solid var(--border);border-radius:14px;padding:14px;background:var(--bg2);cursor:pointer}
+.voice.sel{border-color:#fff;box-shadow:0 0 0 1px #fff}
+.voice b{font-size:14px}
+.voice .muted{font-size:12px}
+.chip{display:inline-block;background:var(--card2);color:var(--muted);border-radius:5px;padding:2px 7px;font-size:11px;font-weight:600;margin:2px 2px 0 0}
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tabs button{background:var(--card2);border:0;color:var(--muted);font-size:13px;font-weight:600;padding:8px 14px;border-radius:8px}
+.tabs button.active{background:#fff;color:#09090b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:150px}
+.row .fit{flex:0 0 auto}
+input[type=range]{width:100%;accent-color:var(--pink)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+.thumb-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:14px}
+.thumb{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg2)}
+.thumb img{width:100%;display:block}
+.thumb div{padding:10px;font-size:12px}
+.legal{max-width:820px;margin:0 auto}
+.legal h2{margin-bottom:14px}
+.legal h3{margin:22px 0 8px}
+.legal p{color:var(--muted);font-size:15px;margin-bottom:10px}
+.auth-box{max-width:460px;margin:0 auto}
+@media(max-width:1000px){.plans{grid-template-columns:repeat(2,1fr)}.tool-grid{grid-template-columns:repeat(2,1fr)}.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){
+  h1{font-size:36px} h2{font-size:29px} section{padding:52px 0}
+  .grid2,.steps{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .feat-grid,.tool-grid{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .dash{grid-template-columns:1fr}
+  .side{position:static;display:flex;overflow-x:auto;gap:4px}
+  .side button{width:auto;white-space:nowrap}
+  .voices-grid,.thumb-grid{grid-template-columns:1fr 1fr}
+  nav.main{display:none}
+  .head-btns .btn.outline{display:none}
+  .hero{padding:56px 0 44px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <a class="logo" href="#/" data-nav="home">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="8" width="3" height="5" rx="1.5" fill="#fff"/><rect x="6" y="4" width="3" height="12" rx="1.5" fill="#fff"/><rect x="10.5" y="7" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="2" width="3" height="16" rx="1.5" fill="#fff"/></svg></span>
+      <span class="logo-name">VoiceForge <b>AI</b></span>
+    </a>
+    <nav class="main">
+      <a href="#/" data-nav="home">Features</a>
+      <a href="#/" data-nav="home" data-anchor="how">How it works</a>
+      <a href="#/" data-nav="home" data-anchor="pricing">Pricing</a>
+      <a href="#/" data-nav="home" data-anchor="tools">Free Tools</a>
+      <a href="#/" data-nav="home" data-anchor="reviews">Reviews</a>
+      <a href="#/" data-nav="home" data-anchor="faq">FAQ</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+    <div class="head-btns">
+      <span class="userchip" id="userChip">Hi, <b id="userChipName"></b> · <span id="userChipCredits"></span> credits <a href="#/account" style="color:var(--pink)">Account</a> · <a href="#" id="logoutLink">Logout</a></span>
+      <button class="btn outline" id="signInBtn" onclick="go('#/login')">Sign in</button>
+      <button class="btn" onclick="go('#/register')">Get Started Free</button>
+    </div>
+  </div>
+</header>
+
+<a class="wa-float" href="https://wa.me/923316010290?text=Hi%20VoiceForge%20AI%2C%20I%20want%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.2-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.5 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<main class="wrap">
+
+<!-- ================= HOME ================= -->
+<div class="view active" id="view-home">
+  <section class="hero">
+    <span class="pill">Free voice platform — 300+ voices · 75 languages · No card needed</span>
+    <h1>Turn Text Into <span class="grad-text">Remarkable Speech</span></h1>
+    <p class="sub">Type your words, pick a voice, and hear studio-clear audio in seconds. Free voices in Urdu, English, Hindi, Arabic and 70+ more languages — right in your browser.</p>
+    <div class="hero-btns">
+      <button class="btn" onclick="go('#/register')">▶ Start Creating — It's Free</button>
+      <button class="btn outline" onclick="go('#/login')">Sign In</button>
+    </div>
+    <div class="wave" aria-hidden="true"><i style="animation-delay:0s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.05s"></i><i style="animation-delay:.25s"></i><i style="animation-delay:.35s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.1s"></i><i style="animation-delay:0s"></i><i style="animation-delay:.3s"></i></div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="stats">
+      <div class="stat"><b>322+</b><span>Voices</span></div>
+      <div class="stat"><b>75</b><span>Languages</span></div>
+      <div class="stat"><b>20,000</b><span>Free Credits</span></div>
+      <div class="stat"><b>5,000</b><span>Chars / Studio Generate</span></div>
+    </div>
+    <p class="tiny center" style="margin-top:12px">Voice counts are the Microsoft Edge Read Aloud catalogue that powers our free engine. Credits: 1 character = 1 credit, charged only when audio is generated successfully.</p>
+  </section>
+
+  <div class="marquee"><div class="marquee-track" id="marqueeTrack"></div></div>
+
+  <section id="models">
+    <div class="sec-head">
+      <span class="eyebrow">Voice Models</span>
+      <h2>Everything You Need for Professional AI Audio</h2>
+      <p class="sub">One platform — text to speech, voice profiles, a voice library, and free creator tools. Built for YouTubers, podcasters, teachers and businesses.</p>
+    </div>
+    <div class="grid2">
+      <div class="card model">
+        <span class="badge">FREE · NO KEY</span>
+        <h3>Edge-TTS Free</h3>
+        <p class="muted">Our default engine. Real, natural voices in 75 languages — including Urdu, Hindi and Arabic — with no API key and no card.</p>
+        <ul>
+          <li><b>322+ voices</b> across 75 languages</li>
+          <li>Urdu voices included</li>
+          <li>Speed &amp; pitch controls</li>
+          <li>MP3 download, straight from your browser</li>
+          <li>Works with no sign-up in the demo below</li>
+        </ul>
+      </div>
+      <div class="card model">
+        <span class="badge blue">OPTIONAL · YOUR OWN KEY</span>
+        <h3>Your ElevenLabs Key, If You Have One</h3>
+        <p class="muted">Already paying for ElevenLabs? Paste your own key in the Studio and use your own voices too. The key stays in your browser only — it is never sent to our server or saved anywhere.</p>
+        <ul>
+          <li>Your own paid ElevenLabs voices</li>
+          <li>Key in your browser only, never stored</li>
+          <li>Remove it any time with one tap</li>
+          <li>Edge-TTS keeps working without it</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="sec-head">
+      <span class="eyebrow">Live Demo</span>
+      <h2>Hear It For Real — Type, Generate, Listen</h2>
+      <p class="sub">This is not a pre-recorded clip. Type any text, pick a voice, and the audio is generated live for you right now.</p>
+    </div>
+    <div class="card demo-box">
+      <div class="field"><label for="demoText">Your text (up to 500 characters here — 5,000 in the Studio)</label>
+      <textarea id="demoText" maxlength="500">Hello! This is VoiceForge AI. Your words can now sound clear, warm and natural — in Urdu, English, or any of 75 languages.</textarea>
+      <div class="counter"><span id="demoCount">0</span> / 500 characters</div></div>
+      <div class="row">
+        <div class="field"><label for="demoVoice">Voice</label><select id="demoVoice"><option value="">Loading voices…</option></select></div>
+        <div class="field"><label for="demoRate">Speed</label><select id="demoRate"><option value="-10%">Slower</option><option value="+0%" selected>Normal</option><option value="+10%">Faster</option><option value="+25%">Much faster</option></select></div>
+      </div>
+      <div style="margin-top:18px"><button class="btn block" id="demoGenerate" onclick="generateDemo()">Generate Audio</button></div>
+      <div class="status" id="demoStatus"></div>
+      <div id="demoResult" style="display:none">
+        <audio id="demoPlayer" controls preload="none"></audio>
+        <div class="row" style="margin-top:10px"><a id="demoDownload" href="#" download="voiceforge-demo.mp3" class="fit"><button class="btn block" type="button">Download MP3</button></a></div>
+      </div>
+      <p class="tiny" style="margin-top:12px">Free demo: no account needed. Audio is generated with the free Edge-TTS engine. If the free engine is busy, you will see a clear message — nothing is faked.</p>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-head">
+      <span class="eyebrow">All In One Platform</span>
+      <h2>Six Tools, One Free Account</h2>
+      <p class="sub">From a first voiceover to a full podcast episode — everything runs in your browser.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="card feat"><span class="badge">POPULAR</span><h3>Text to Speech</h3><p>Type any script and generate natural audio in 75 languages. Speed, pitch and voice controls included.</p><a class="go" href="#/tts">Open Studio <span>→</span></a></div>
+      <div class="card feat"><h3>Voice Profiles &amp; Cloning</h3><p>Save your favourite voice + settings as a profile. Clone your own voice with HeyGen — only your own recording, never someone else's.</p><a class="go" href="#/clone">My Voices <span>→</span></a></div>
+      <div class="card feat"><span class="badge blue">PREMIUM</span><h3>Voice Library</h3><p>Browse the full voice catalogue by language and gender. Preview any voice before you use it.</p><a class="go" href="#/voices">Browse Voices <span>→</span></a></div>
+      <div class="card feat"><h3>Stock Videos</h3><p>Search free Pexels stock video for your voiceovers. Paste your free Pexels key once — it stays in your browser.</p><a class="go" href="#/stock">Search Stock <span>→</span></a></div>
+      <div class="card feat"><h3>Free YouTube Tools</h3><p>Thumbnail downloader, transcript, video data viewer, downloader and MP3 — free, no sign-up.</p><a class="go" href="#/tools">Open Tools <span>→</span></a></div>
+      <div class="card feat"><h3>Refer &amp; Earn</h3><p>Invite creators and earn rewards. Referrals are coming soon — the programme is not live yet.</p><a class="go" href="#/referral">Learn More <span>→</span></a></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head">
+      <span class="eyebrow">Simple Process</span>
+      <h2>Ready in 3 Steps</h2>
+      <p class="sub">No technical skills needed. Create professional audio in minutes.</p>
+    </div>
+    <div class="steps">
+      <div class="card step"><div class="stepnum">1</div><h3>Create Account</h3><p class="muted">Sign up in seconds with a username and password. Get 20,000 free credits instantly. No credit card.</p></div>
+      <div class="card step"><div class="stepnum">2</div><h3>Choose a Voice</h3><p class="muted">Browse 300+ voices or save your own voice profile. Urdu, English, Hindi, Arabic and more.</p></div>
+      <div class="card step"><div class="stepnum">3</div><h3>Generate &amp; Download</h3><p class="muted">Type your text, click generate, listen, and download your MP3. Done.</p></div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="sec-head">
+      <span class="eyebrow">Pricing</span>
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="sub">Choose the plan that fits your creative needs. Upgrade any time by WhatsApp — no card is charged on this site.</p>
+      <div class="toggle" style="margin-top:22px">
+        <button id="toggle1" class="active" onclick="setBilling('1')">1 Month</button>
+        <button id="toggle3" onclick="setBilling('3')">3 Months</button>
+      </div>
+    </div>
+    <div class="plans" id="plansGrid"></div>
+    <p class="tiny center" style="margin-top:18px">Plan prices mirror the reference plans checked live on 29 Nov 2026 (1-month $6 / $19 / $29 / $55 · 3-month $17 / $55 / $87 / $163). Free plan: 20,000 credits, lifetime. Paid plans are activated by WhatsApp after payment via EasyPaisa, JazzCash or bank transfer. Credits are counted 1 character = 1 credit and are only used when audio is generated successfully.</p>
+  </section>
+
+  <section id="tools">
+    <div class="sec-head">
+      <span class="eyebrow">Free Tools</span>
+      <h2>YouTube Tools — Free, No Sign-Up</h2>
+      <p class="sub">Five handy tools for creators. Thumbnail, transcript and video info work right now; downloads need a backend key, and we say so honestly instead of faking a button.</p>
+    </div>
+    <div class="tool-grid">
+      <div class="card tool"><h3>YouTube Downloader</h3><p>Save a video in HD or MP3, with sound.</p><span class="pill2">Needs backend →</span><br><button class="btn small outline" style="margin-top:10px" onclick="go('#/tools')">Open tool</button></div>
+      <div class="card tool"><h3>YouTube to MP3</h3><p>Turn any video into an MP3, up to 320 kbps.</p><span class="pill2">Needs backend →</span><br><button class="btn small outline" style="margin-top:10px" onclick="go('#/tools')">Open tool</button></div>
+      <div class="card tool"><h3>Thumbnail Downloader</h3><p>Save any thumbnail in full HD, JPG or WEBP.</p><span class="pill2">Working now →</span><br><button class="btn small outline" style="margin-top:10px" onclick="go('#/tools')">Open tool</button></div>
+      <div class="card tool"><h3>YouTube Transcript</h3><p>The full transcript as clean text, with or without timestamps. Copy, TXT or SRT.</p><span class="pill2">Working now →</span><br><button class="btn small outline" style="margin-top:10px" onclick="go('#/tools')">Open tool</button></div>
+      <div class="card tool"><h3>Video Data Viewer</h3><p>Views, likes, tags, earnings estimate and channel stats.</p><span class="pill2">Working now →</span><br><button class="btn small outline" style="margin-top:10px" onclick="go('#/tools')">Open tool</button></div>
+    </div>
+    <p class="tiny center" style="margin-top:14px">More free tools for creators are added here.</p>
+  </section>
+
+  <section id="reviews">
+    <div class="sec-head">
+      <span class="eyebrow">Trusted By Creators</span>
+      <h2>Hear From Our Users</h2>
+      <p class="sub">Join creators making professional audio with VoiceForge AI.</p>
+    </div>
+    <div class="card rev">
+      <div class="stars" id="revStars">★★★★★</div>
+      <blockquote id="revText"></blockquote>
+      <div class="who"><b id="revName"></b> · <span id="revRole"></span></div>
+      <div class="rev-nav">
+        <button class="btn outline small" onclick="revStep(-1)">← Previous</button>
+        <button class="btn outline small" onclick="revStep(1)">Next →</button>
+      </div>
+      <p class="tiny" style="margin-top:14px">Sample reviews — replace these with your real customers' words.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head">
+      <span class="eyebrow">Got Questions?</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <section>
+    <div class="cta">
+      <h2>Ready to bring your words to life?</h2>
+      <p>Join creators making ultra-realistic voiceovers today. Free to start — 20,000 credits, no card.</p>
+      <div class="hero-btns">
+        <a class="btn white" href="https://wa.me/923316010290?text=Hi%20VoiceForge%20AI%2C%20I%20want%20to%20know%20more." target="_blank" rel="noopener">Chat on WhatsApp</a>
+        <button class="btn outline" onclick="go('#/register')">Create Free Account</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= LEGAL / INFO VIEWS ================= -->
+<div class="view" id="view-about"><section class="legal">
+  <span class="eyebrow">About</span>
+  <h2>An AI voice platform built for creators</h2>
+  <p>VoiceForge AI is an independent voice service made for people who need clear, natural speech without a studio — YouTubers, podcasters, teachers, audiobook narrators, agencies and app developers.</p>
+  <p>Our free engine gives you hundreds of voices in 75 languages, straight from your browser. If you already pay for ElevenLabs, you can also plug in your own key and use your own voices — the key never leaves your browser.</p>
+  <h3>What we do not do</h3>
+  <p>We never clone a voice that is not yours. Voice cloning here works only with your own recording, or a voice you have written permission to use. We do not sell other people's voices, and we do not pretend to be another company.</p>
+  <p>VoiceForge AI is an independent service. It is not affiliated with, endorsed by, or operated by ElevenLabs Inc. Product names are used only to describe compatibility.</p>
+</section></div>
+
+<div class="view" id="view-contact"><section class="legal">
+  <span class="eyebrow">Contact</span>
+  <h2>Talk to us</h2>
+  <p>The fastest way to reach us is WhatsApp — usually answered within minutes, 9:00 a.m. to 11:00 p.m. PKT, seven days a week.</p>
+  <div class="card" style="margin-top:18px">
+    <h3>WhatsApp Support</h3>
+    <p class="muted">+92 331 6010290 — fastest reply, usually within minutes.</p>
+    <a class="btn" style="margin-top:10px" href="https://wa.me/923316010290?text=Hi%20VoiceForge%20AI%2C%20I%20need%20help." target="_blank" rel="noopener">Chat on WhatsApp</a>
+    <h3 style="margin-top:22px">Email</h3>
+    <p class="muted">Email support is being set up — please use WhatsApp for now for billing, refunds and account questions.</p>
+    <p class="tiny">Refund decisions are made within 7 business days. Privacy requests are answered within 30 days.</p>
+  </div>
+</section></div>
+
+<div class="view" id="view-privacy"><section class="legal">
+  <span class="eyebrow">Privacy Policy</span>
+  <h2>Your data stays yours</h2>
+  <h3>What we collect</h3>
+  <p>Your username and a hashed password (we never store a readable password). Text you type for speech, voice samples you upload for your own clone, support messages, and basic usage data such as how many credits you used. Your API keys — ElevenLabs, HeyGen or Pexels — are stored only in your own browser, never on our server.</p>
+  <h3>What we share</h3>
+  <p>Text you generate is sent to the voice provider you chose (Microsoft's free voice service, or ElevenLabs / HeyGen if you connect your own key) so audio can be made. We do not sell your data and we do not collect card numbers — payments are confirmed over WhatsApp.</p>
+  <h3>How long we keep it</h3>
+  <p>Account data is kept while your account is active and up to 90 days after you ask us to delete it. Audio you generate is yours. This service is not for anyone under 13.</p>
+</section></div>
+
+<div class="view" id="view-terms"><section class="legal">
+  <span class="eyebrow">Terms of Service</span>
+  <h2>Fair use, in plain words</h2>
+  <h3>Your account</h3>
+  <p>You must be 13 or older. One person per account. Keep your password safe — accounts and credits cannot be transferred to another person.</p>
+  <h3>Voice cloning</h3>
+  <p>Only clone a voice you own, or one you have written permission to use. We may ask for a consent recording before a clone is created. Cloning someone else's voice without permission is not allowed and will get the account closed.</p>
+  <h3>Generated audio &amp; credits</h3>
+  <p>Audio you generate is yours to use for your own projects, following the terms of the voice engine you used. Credits have no cash value and cannot be transferred or refunded once used. Plans are activated after payment is confirmed on WhatsApp.</p>
+</section></div>
+
+<div class="view" id="view-refunds"><section class="legal">
+  <span class="eyebrow">Refund Policy</span>
+  <h2>Refunds, plainly</h2>
+  <p>We refund a payment when: you were charged twice; credits were paid for but never delivered; the service failed on our side; or you bought a plan, barely used it, and ask within 7 days.</p>
+  <p>We do not refund credits you have already used, a change of mind after meaningful use, or requests made more than 30 days after payment. We reply within 2 business days, decide within 7, and pay back to the original method within 5–10 business days.</p>
+  <p>To ask for a refund, message us on WhatsApp at +92 331 6010290 with your username and payment proof.</p>
+</section></div>
+
+<!-- ================= AUTH ================= -->
+<div class="view" id="view-login"><section><div class="auth-box card">
+  <span class="eyebrow">Voice Studio Platform</span>
+  <h2 style="margin:8px 0 4px">Welcome back</h2>
+  <p class="muted">Sign in to your voice studio.</p>
+  <div class="field"><label for="loginUser">Username</label><input type="text" id="loginUser" placeholder="Your username" autocomplete="username"></div>
+  <div class="field"><label for="loginPass">Password</label><input type="password" id="loginPass" placeholder="Your password" autocomplete="current-password"></div>
+  <div class="row" style="margin-top:6px"><label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="loginShow" onchange="document.getElementById('loginPass').type=this.checked?'text':'password'"> Show password</label></div>
+  <div style="margin-top:16px"><button class="btn block" onclick="doLogin()">Sign In →</button></div>
+  <div class="status" id="loginStatus"></div>
+  <div style="text-align:center;margin:16px 0;color:var(--muted2);font-size:13px">— or —</div>
+  <button class="btn white block" onclick="googleSoon()">Continue with Google</button>
+  <p class="tiny" style="margin-top:12px">Google sign-in needs a backend and is not wired yet — use your username for now. Accounts live only in this browser on this device.</p>
+  <p style="margin-top:14px;font-size:14px">Don't have an account? <a href="#/register" style="color:var(--pink);font-weight:700">Create one free</a> · <a href="#/" style="color:var(--muted)">Back to home</a></p>
+  <p class="tiny" style="margin-top:10px">10,000+ voices · 75 languages · Free credits — your password is hashed in this browser and never sent anywhere.</p>
+</div></section></div>
+
+<div class="view" id="view-register"><section><div class="auth-box card">
+  <span class="eyebrow">Voice Studio Platform</span>
+  <h2 style="margin:8px 0 4px">Create Account</h2>
+  <p class="muted">Get 20,000 free credits — no credit card required.</p>
+  <div class="field"><label for="regUser">Choose a username</label><input type="text" id="regUser" placeholder="e.g. ahmed_voice" autocomplete="username"></div>
+  <div class="field"><label for="regPass">Password (min 8 characters)</label><input type="password" id="regPass" placeholder="Min 8 characters" autocomplete="new-password"></div>
+  <div class="field"><label for="regPass2">Confirm password</label><input type="password" id="regPass2" placeholder="Repeat your password" autocomplete="new-password"></div>
+  <p class="tiny" style="margin-top:8px">Your account lives only in this browser on this device. There is no email step — keep your password safe.</p>
+  <div style="margin-top:16px"><button class="btn block" onclick="doRegister()">Create Free Account</button></div>
+  <div class="status" id="regStatus"></div>
+  <div style="text-align:center;margin:16px 0;color:var(--muted2);font-size:13px">— or —</div>
+  <button class="btn white block" onclick="googleSoon()">Continue with Google</button>
+  <p style="margin-top:14px;font-size:14px">Already have an account? <a href="#/login" style="color:var(--pink);font-weight:700">Sign in</a> · <a href="#/" style="color:var(--muted)">Back to home</a></p>
+</div></section></div>
+
+<!-- ================= DASHBOARD ================= -->
+<div class="view" id="view-dash"><section style="padding-top:34px">
+  <div class="dash">
+    <div class="side" id="dashSide">
+      <button data-dash="tts" class="active" onclick="showDash('tts')">Text to Speech</button>
+      <button data-dash="voices" onclick="showDash('voices')">Voice Library</button>
+      <button data-dash="clone" onclick="showDash('clone')">My Voices &amp; Cloning</button>
+      <button data-dash="history" onclick="showDash('history')">History</button>
+      <button data-dash="tools" onclick="showDash('tools')">YouTube Tools</button>
+      <button data-dash="stock" onclick="showDash('stock')">Stock Videos</button>
+      <button data-dash="account" onclick="showDash('account')">Credits &amp; Account</button>
+      <button data-dash="referral" onclick="showDash('referral')">Refer &amp; Earn</button>
+    </div>
+    <div>
+      <!-- TTS STUDIO -->
+      <div class="panel studio" id="dash-tts">
+        <h2>Text to Speech Studio</h2>
+        <p class="muted">Free Edge-TTS engine · 1 character = 1 credit · charged only on success. <b id="studioCredits" style="color:var(--text)"></b></p>
+        <div class="field"><label for="studioText">Text (max 5000 characters)</label>
+        <textarea id="studioText" maxlength="5000" placeholder="Write your script here…"></textarea>
+        <div class="counter"><span id="studioCount">0</span> / 5000 characters</div></div>
+        <div class="row">
+          <div class="field"><label for="studioEngine">Engine</label><select id="studioEngine" onchange="engineChanged()">
+            <option value="edge">Edge-TTS Free (online, no key)</option>
+            <option value="device">On-device voice (this phone, no download)</option>
+            <option value="heygen">HeyGen (needs your own key)</option>
+          </select></div>
+          <div class="field"><label for="studioVoice">Voice</label><select id="studioVoice"><option value="">Loading voices…</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>Speed: <span id="rateVal">Normal</span></label><input type="range" id="studioRate" min="-50" max="50" value="0" step="10" oninput="rateLabel()"></div>
+          <div class="field"><label>Pitch: <span id="pitchVal">Normal</span></label><input type="range" id="studioPitch" min="-20" max="20" value="0" step="5" oninput="pitchLabel()"></div>
+        </div>
+        <div id="heygenKeyBox" style="display:none" class="card" >
+          <h3 style="margin-top:0">HeyGen key (browser only)</h3>
+          <p class="tiny">Paste your HeyGen API key. It stays in this browser and is never sent to our server. Note: HeyGen's free turbo model ended 30 Nov 2026 — after that, HeyGen needs paid credits.</p>
+          <div class="row" style="margin-top:10px">
+            <input type="password" id="heygenKey" placeholder="Paste your HeyGen API key" style="flex:1;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px">
+            <button class="btn outline fit" onclick="saveHeygenKey()">Save Key</button>
+          </div>
+          <div class="row" style="margin-top:10px"><button class="btn outline fit" onclick="loadHeygenVoices()">Load HeyGen Voices</button><span class="muted" id="heygenKeyStatus" style="font-size:13px"></span></div>
+          <div class="field"><label for="heygenVoice">HeyGen voice</label><select id="heygenVoice"><option value="">Save your key, then load voices</option></select></div>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <button class="btn secondary" onclick="useSample()">Use Sample Text</button>
+          <button class="btn outline" onclick="clearStudio()">Clear</button>
+          <button class="btn" style="flex:2" id="studioGenerate" onclick="generateStudio()">Generate Audio</button>
+        </div>
+        <div class="status" id="studioStatus"></div>
+        <div id="studioResult" style="display:none">
+          <p class="muted" id="studioMeta" style="font-size:13px"></p>
+          <audio id="studioPlayer" controls preload="none"></audio>
+          <div class="row" style="margin-top:10px">
+            <a id="studioDownload" href="#" download="voiceforge-audio.mp3"><button class="btn block" type="button">Download MP3</button></a>
+            <button class="btn outline" onclick="saveCurrentProfile()">★ Save as Voice Profile</button>
+          </div>
+        </div>
+        <p class="tiny" style="margin-top:12px">Free preview in this Studio allows up to 5,000 characters per generate. The Free plan lists 300 characters per API request — the Studio preview is the exception while you try it out.</p>
+      </div>
+
+      <!-- VOICE LIBRARY -->
+      <div class="panel" id="dash-voices" style="display:none">
+        <h2>Voice Library</h2>
+        <p class="muted"><span id="libCount"></span> · Tap a voice to select it in the Studio, or preview it below.</p>
+        <div class="row" style="margin-top:12px">
+          <input type="text" id="libSearch" placeholder="Search voices… (e.g. Urdu, Aria, en-GB)" oninput="renderLibrary()" style="flex:2;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px">
+          <select id="libLang" onchange="renderLibrary()" style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px"><option value="">All languages</option></select>
+          <select id="libGender" onchange="renderLibrary()" style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px"><option value="">All genders</option><option value="Female">Female</option><option value="Male">Male</option></select>
+        </div>
+        <div class="voices-grid" id="libGrid"></div>
+        <div class="status" id="libStatus"></div>
+      </div>
+
+      <!-- CLONE / PROFILES -->
+      <div class="panel" id="dash-clone" style="display:none">
+        <h2>My Voices &amp; Cloning</h2>
+        <p class="muted">Two honest options. Edge-TTS cannot clone a voice — so we never pretend it can.</p>
+        <h3>1 · Voice Profiles (works now, free)</h3>
+        <p class="muted">Save a favourite voice + speed + pitch under a name. One tap loads it in the Studio. This is a settings shortcut — not a clone.</p>
+        <div id="profileList" style="margin-top:10px"></div>
+        <h3>2 · Clone Your Own Voice (HeyGen, your own key)</h3>
+        <p class="muted">Upload a clean 1–3 minute recording of <b>your own voice only</b>. We never clone a third person's voice — no consent, no clone. You need your own HeyGen API key (saved in your browser only). Free instant-clone previews are limited by HeyGen; professional clones need a purchased slot.</p>
+        <div class="field"><label for="cloneName">Clone name</label><input type="text" id="cloneName" placeholder="e.g. My Voice"></div>
+        <div class="field"><label for="cloneFile">Your recording (1–3 min, clear, only your own voice)</label><input type="file" id="cloneFile" accept="audio/*" style="color:var(--muted);font-size:14px"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" onclick="createClone()">Create My Clone</button>
+          <button class="btn outline" onclick="loadHeygenVoices(true)">Refresh My HeyGen Voices</button>
+        </div>
+        <div class="status" id="cloneStatus"></div>
+        <div id="myVoicesList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="panel" id="dash-history" style="display:none">
+        <h2>History</h2>
+        <p class="muted">Your generations on this device (newest first). Audio files are not stored — tap Re-generate to make one again.</p>
+        <div id="historyList" style="margin-top:12px"></div>
+      </div>
+
+      <!-- TOOLS -->
+      <div class="panel" id="dash-tools" style="display:none">
+        <h2>Free YouTube Tools</h2>
+        <p class="muted">Paste a YouTube link. Thumbnail, transcript and video info work now. Downloader / MP3 need a backend key — we show the real status instead of a fake button.</p>
+        <div class="field"><label for="toolUrl">YouTube video link</label><input type="text" id="toolUrl" placeholder="https://www.youtube.com/watch?v=…"></div>
+        <div class="tabs">
+          <button id="tabThumb" class="active" onclick="toolTab('thumb')">Thumbnail</button>
+          <button id="tabTrans" onclick="toolTab('trans')">Transcript</button>
+          <button id="tabData" onclick="toolTab('data')">Data Viewer</button>
+          <button id="tabDown" onclick="toolTab('down')">Downloader</button>
+          <button id="tabMp3" onclick="toolTab('mp3')">To MP3</button>
+        </div>
+        <div id="toolThumb">
+          <button class="btn" onclick="getThumbs()">Get Thumbnails</button>
+          <div class="thumb-grid" id="thumbGrid"></div>
+          <div class="status" id="thumbStatus"></div>
+        </div>
+        <div id="toolTrans" style="display:none">
+          <div class="row"><select id="transLang" style="background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px"><option value="en">English</option><option value="ur">Urdu</option><option value="hi">Hindi</option><option value="ar">Arabic</option><option value="es">Spanish</option></select>
+          <label style="font-size:14px;color:var(--muted)"><input type="checkbox" id="transTs" checked> Show timestamps</label></div>
+          <div style="margin-top:12px"><button class="btn" onclick="getTranscript()">Get Transcript</button></div>
+          <div class="status" id="transStatus"></div>
+          <pre id="transText" style="display:none;white-space:pre-wrap;font-family:inherit;font-size:14px;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px;margin-top:12px;max-height:320px;overflow:auto"></pre>
+          <div class="row" id="transBtns" style="display:none;margin-top:10px">
+            <button class="btn outline" onclick="copyTranscript()">Copy Text</button>
+            <button class="btn outline" onclick="downloadTranscript('txt')">Download TXT</button>
+            <button class="btn outline" onclick="downloadTranscript('srt')">Download SRT</button>
+          </div>
+        </div>
+        <div id="toolData" style="display:none">
+          <button class="btn" onclick="getVideoInfo()">Get Video Data</button>
+          <div id="dataBox" style="margin-top:14px"></div>
+          <div class="status" id="dataStatus"></div>
+        </div>
+        <div id="toolDown" style="display:none">
+          <p class="muted">Download the video as MP4 (720p) with sound.</p>
+          <button class="btn" onclick="getCobalt('video')">Get Download Links</button>
+          <div id="downBox" style="margin-top:14px"></div>
+          <div class="status" id="downStatus"></div>
+        </div>
+        <div id="toolMp3" style="display:none">
+          <p class="muted">Convert the video to MP3 audio (up to 320 kbps).</p>
+          <button class="btn" onclick="getCobalt('audio')">Get MP3 Link</button>
+          <div id="mp3Box" style="margin-top:14px"></div>
+          <div class="status" id="mp3Status"></div>
+        </div>
+      </div>
+
+      <!-- STOCK -->
+      <div class="panel" id="dash-stock" style="display:none">
+        <h2>Stock Videos</h2>
+        <p class="muted">Free Pexels stock video for your voiceovers. Paste your free Pexels API key once — it stays in this browser only. Get one free at pexels.com/api.</p>
+        <div class="row" style="margin-top:10px">
+          <input type="password" id="pexelsKey" placeholder="Paste your Pexels API key" style="flex:2;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px">
+          <button class="btn outline fit" onclick="savePexelsKey()">Save Key</button>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <input type="text" id="pexelsQuery" placeholder="Search stock video… e.g. ocean waves" style="flex:2;background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:11px 12px;font-size:14px">
+          <button class="btn fit" onclick="searchPexels()">Search</button>
+        </div>
+        <div class="status" id="pexelsStatus"></div>
+        <div class="voices-grid" id="pexelsGrid" style="grid-template-columns:1fr 1fr"></div>
+      </div>
+
+      <!-- ACCOUNT -->
+      <div class="panel" id="dash-account" style="display:none">
+        <h2>Credits &amp; Account</h2>
+        <p class="muted">Signed in as <b id="accUser" style="color:var(--text)"></b></p>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-top:0">Your credits</h3>
+          <p style="font-size:32px;font-weight:800"><span id="accCredits"></span> <span style="font-size:14px;color:var(--muted)">credits left</span></p>
+          <p class="muted">1 character = 1 credit, only when audio is generated successfully. Free plan: 20,000 credits.</p>
+          <button class="btn" onclick="goUpgrade()">Upgrade Plan</button>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-top:0">Your plan</h3>
+          <p class="muted" id="accPlan">Free — 20,000 credits, 1 voice profile, Studio up to 5,000 characters per generate.</p>
+          <p class="tiny" style="margin-top:10px">Paid plans are activated by WhatsApp after payment. Nothing is charged on this site.</p>
+        </div>
+        <div style="margin-top:16px"><button class="btn outline" onclick="doLogout()">Log Out</button></div>
+      </div>
+
+      <!-- REFERRAL -->
+      <div class="panel" id="dash-referral" style="display:none">
+        <h2>Refer &amp; Earn</h2>
+        <p class="muted">Invite creators to VoiceForge AI and earn rewards when they upgrade.</p>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-top:0">Coming soon</h3>
+          <p class="muted">The referral programme is not live yet — rewards, links and payouts are still a business decision. This page will show your personal referral link once it launches. No rewards are promised or paid until then.</p>
+        </div>
+      </div>
+
+      <!-- UPGRADE -->
+      <div class="panel" id="dash-upgrade" style="display:none">
+        <h2>Upgrade Your Plan</h2>
+        <p class="muted" id="upgradeText">Choose a plan on the Pricing section, then message us on WhatsApp. Pay via EasyPaisa, JazzCash or bank transfer — your plan is activated after we confirm the payment, usually within 30 minutes.</p>
+        <div class="card" style="margin-top:14px">
+          <h3 style="margin-top:0">Selected plan: <span id="upgradePlanName">Pro</span></h3>
+          <p class="muted" id="upgradePlanDetail"></p>
+          <a class="btn" style="margin-top:12px" id="upgradeWa" href="https://wa.me/923316010290" target="_blank" rel="noopener">Message on WhatsApp — +92 331 6010290</a>
+          <p class="tiny" style="margin-top:12px">No card is charged on this site. US users can also pay in USDT via Binance — ask for the wallet address on WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ================= STANDALONE TOOLS / CONTACT VIEWS (public) ================= -->
+<div class="view" id="view-tools"><section style="padding-top:34px">
+  <div class="panel">
+    <h2>Free YouTube Tools</h2>
+    <p class="muted">Free, no sign-up. For the full Studio, <a href="#/register" style="color:var(--pink);font-weight:700">create a free account</a>.</p>
+    <div id="publicTools"></div>
+  </div>
+</section></div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:340px">
+        <a class="logo" href="#/"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="1.5" y="8" width="3" height="5" rx="1.5" fill="#fff"/><rect x="6" y="4" width="3" height="12" rx="1.5" fill="#fff"/><rect x="10.5" y="7" width="3" height="7" rx="1.5" fill="#fff"/><rect x="15" y="2" width="3" height="16" rx="1.5" fill="#fff"/></svg></span><span class="logo-name">VoiceForge <b>AI</b></span></a>
+        <p class="tiny" style="margin-top:12px">VoiceForge AI — World's AI Voice Platform · 2026. Turn text into remarkable speech, free.</p>
+      </div>
+      <div><b>Product</b><a href="#/" data-anchor="features">Features</a><a href="#/" data-anchor="pricing">Pricing</a><a href="#/tools">Free Tools</a><a href="#/voices">Voice Library</a></div>
+      <div><b>Company</b><a href="#/about">About</a><a href="#/contact">Contact</a><a href="#/privacy">Privacy</a><a href="#/terms">Terms</a><a href="#/refunds">Refunds</a></div>
+      <div><b>Support</b><a href="https://wa.me/923316010290?text=Hi%20VoiceForge%20AI%2C%20I%20want%20to%20know%20more." target="_blank" rel="noopener">WhatsApp — +92 331 6010290</a><a href="#/contact">Contact Us</a><a href="#/faq">FAQ</a></div>
+    </div>
+    <div class="foot-note">VoiceForge AI is an independent service. It is not affiliated with, endorsed by, or operated by ElevenLabs Inc. Product names are used only to describe compatibility. Free voices are provided by the Microsoft Edge Read Aloud service (unofficial, no guarantee). WhatsApp: +92 331 6010290.</div>
+  </div>
+</footer>
+
+<script>
+const WA_NUMBER = '923316010290';
+const WA_DISPLAY = '+92 331 6010290';
+const TRUSTED = '6A5AA1D4EAFF4E9FB9E31F4164CA1DF';
+const MAX_CHARS = 5000;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PLATFORMS = ['YouTube','TikTok','Facebook','Instagram','Podcast','Spotify','E-Learning','Audiobooks','Advertising','Twitter/X','LinkedIn','Snapchat'];
+
+/* ---------- Pricing (live-checked 29 Nov 2026, 11:05 PKT) ---------- */
+const PLANS = [
+  { name:'Free', tag:'', price1:0, price3:0, per:'', credits:'20,000', validity:'Lifetime*', chars:'300', clones:1, jobs:1, api:'included', devices:1, extra:['Eleven Pro trial','Hailuo trial','Cartesia trial','Edge-TTS unlocked','1 device'], cta:'Get Free Plan' },
+  { name:'Starter', tag:'', price1:6, price3:17, per:'/ mo', credits:'2,000,000', validity:'30 Days', chars:'30,000', clones:5, jobs:2, api:'not included', devices:2, extra:['Speechify included','Edge-TTS unlocked','2 devices'], cta:'Select Plan' },
+  { name:'Pro', tag:'MOST POPULAR', price1:19, price3:55, per:'/ mo', credits:'8,000,000', validity:'30 Days', chars:'50,000', clones:10, jobs:4, api:'included', devices:8, extra:['Eleven Pro unlocked ★','Hailuo unlocked','Edge-TTS unlocked','Speechify included','8 devices ★'], cta:'Select Plan' },
+  { name:'Business', tag:'', price1:29, price3:87, per:'/ mo', credits:'14,000,000', validity:'30 Days', chars:'70,000', clones:15, jobs:6, api:'included', devices:15, extra:['Eleven Pro unlocked','Hailuo unlocked','Cartesia unlocked','Edge-TTS unlocked','15 devices · Team'], cta:'Select Plan' },
+  { name:'Nexus', tag:'ELITE', price1:55, price3:163, per:'/ mo', credits:'Unlimited', validity:'30 Days', chars:'100,000', clones:25, jobs:10, api:'Full API + Priority', devices:'∞', extra:['Eleven Pro unlocked','Hailuo unlocked','Cartesia unlocked','Edge-TTS unlocked','Unlimited devices'], cta:'Contact Sales' },
+];
+let billing = '1';
+function setBilling(b) {
+  billing = b;
+  $('toggle1').classList.toggle('active', b === '1');
+  $('toggle3').classList.toggle('active', b === '3');
+  renderPlans();
+}
+function renderPlans() {
+  $('plansGrid').innerHTML = PLANS.map((p) => {
+    const price = billing === '1' ? p.price1 : p.price3;
+    const per = p.price1 === 0 ? '' : (billing === '1' ? ' USD / mo' : ' USD / 3 mo');
+    return `<div class="plan ${p.name === 'Pro' ? 'pop' : ''} ${p.name === 'Nexus' ? 'elite' : ''}">
+      ${p.tag ? `<span class="tag ${p.name === 'Nexus' ? 'gold' : ''}">${p.tag}</span>` : ''}
+      <h3 style="margin-top:10px">${p.name}</h3>
+      <div class="price">$${price}<small>${per}</small></div>
+      <ul>
+        <li><b>${p.credits}</b> Credits</li>
+        <li>${p.validity} Validity</li>
+        <li><b>${p.clones}</b> Voice Clones</li>
+        <li>Max <b>${p.chars}</b> Chars / req</li>
+        <li><b>${p.jobs}</b> Concurrent Job${p.jobs > 1 ? 's' : ''}</li>
+        <li>Developer API <b>${p.api}</b></li>
+        ${p.extra.map((e) => `<li>${e}</li>`).join('')}
+      </ul>
+      <button class="btn ${p.name === 'Pro' ? '' : 'outline'} block" onclick="selectPlan('${p.name}')">${p.cta}</button>
+    </div>`;
+  }).join('');
+}
+function selectPlan(name) {
+  if (!currentUser()) { sessionStorage.setItem('vf_next', '#/upgrade'); sessionStorage.setItem('vf_plan', name); go('#/register'); return; }
+  openUpgrade(name);
+}
+function openUpgrade(name) {
+  const p = PLANS.find((x) => x.name === name) || PLANS[2];
+  const price = billing === '1' ? `$${p.price1} / month` : `$${p.price3} / 3 months`;
+  $('upgradePlanName').textContent = p.name + ' — ' + price;
+  $('upgradePlanDetail').textContent = `${p.credits} credits · ${p.clones} voice clones · Max ${p.chars} chars per request · ${p.jobs} concurrent jobs.`;
+  $('upgradeWa').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi VoiceForge AI, I want to upgrade to the ${p.name} plan (${price}). My username is ${currentUser() || ''}.`)}`;
+  go('#/upgrade');
+}
+
+/* ---------- Reviews & FAQ (original wording) ---------- */
+const REVIEWS = [
+  { stars: 5, text: 'I record my videos in Urdu now without a mic. The voices sound so natural that my viewers asked who my new voice artist is.', name: 'Danish Iqbal', role: 'YouTuber' },
+  { stars: 5, text: 'I turned a 40-minute script into audio in one sitting. The free credits were enough to test everything before I decided.', name: 'Mehwish Khan', role: 'Podcaster' },
+  { stars: 5, text: 'My students listen to the lessons on their phones. The Urdu voices are clear, and the speed control helps slow learners.', name: 'Usman Tariq', role: 'Teacher' },
+  { stars: 5, text: 'Clients think I hired a studio. I just type the script, pick a voice, and send the MP3 the same day.', name: 'Hira Shah', role: 'Freelancer' },
+  { stars: 5, text: 'We make voiceovers for ads in three languages from one dashboard. No recording room, no retakes, no waiting.', name: 'Ali Nawaz', role: 'Agency Owner' },
+  { stars: 4, text: 'I listen to my own chapters as audiobooks while I edit. The pauses and tone are far better than I expected from a free tool.', name: 'Sana Mir', role: 'Author' },
+];
+let revIdx = 0;
+function showReview() {
+  const r = REVIEWS[revIdx];
+  $('revStars').textContent = '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars);
+  $('revText').textContent = '"' + r.text + '"';
+  $('revName').textContent = r.name;
+  $('revRole').textContent = r.role;
+}
+function revStep(d) { revIdx = (revIdx + d + REVIEWS.length) % REVIEWS.length; showReview(); }
+const FAQS = [
+  { q: 'How do credits work?', a: '1 character costs 1 credit for Edge-TTS generation. Credits are only used when audio is generated successfully — a failed job costs nothing. The Free plan gives you 20,000 credits to start.' },
+  { q: 'Can I clone my own voice?', a: 'Yes — with HeyGen and your own API key, upload a clean 1–3 minute recording of your own voice. Cloning someone else\u2019s voice is not allowed. Edge-TTS voices cannot be cloned, so save them as voice profiles instead.' },
+  { q: 'Can I use the audio commercially, on YouTube?', a: 'Audio from the free Edge-TTS engine follows Microsoft\u2019s service terms — check them before commercial use. Audio made with your own HeyGen or ElevenLabs key follows that provider\u2019s terms. We add no watermark.' },
+  { q: 'How do I upgrade or renew my plan?', a: 'Pick a plan, message us on WhatsApp at +92 331 6010290, pay via EasyPaisa, JazzCash or bank transfer (USDT via Binance for US users), and your plan is activated after confirmation — usually within 30 minutes.' },
+];
+function renderFaq() {
+  $('faqList').innerHTML = FAQS.map((f, i) => `<div class="faq-item" id="faq${i}"><button onclick="document.getElementById('faq${i}').classList.toggle('open')">${esc(f.q)}<span>+</span></button><div class="ans">${esc(f.a)}</div></div>`).join('');
+}
+
+/* ---------- Router ---------- */
+const DASH_ROUTES = { tts: 'tts', voices: 'voices', clone: 'clone', history: 'history', tools: 'tools', stock: 'stock', account: 'account', referral: 'referral', upgrade: 'upgrade' };
+const LOGIN_NEEDED = ['tts', 'voices', 'clone', 'history', 'account', 'referral', 'upgrade'];
+function go(hash) { location.hash = hash; }
+function route() {
+  const h = (location.hash || '#/').replace(/^#\/?/, '');
+  const [page, anchor] = h.split('?');
+  document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+  if (page === '' || page === 'home') {
+    $('view-home').classList.add('active');
+    window.scrollTo(0, 0);
+    return;
+  }
+  if (page === 'faq') {
+    $('view-home').classList.add('active');
+    setTimeout(() => { const el = document.getElementById('faq'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 60);
+    return;
+  }
+  if (page === 'login' || page === 'register') { $('view-' + page).classList.add('active'); window.scrollTo(0, 0); return; }
+  if (page === 'about' || page === 'contact' || page === 'privacy' || page === 'terms' || page === 'refunds') { $('view-' + page).classList.add('active'); window.scrollTo(0, 0); return; }
+  if (page === 'tools') { $('view-dash').classList.add('active'); showDash('tools'); window.scrollTo(0, 0); return; }
+  if (DASH_ROUTES[page]) {
+    if (LOGIN_NEEDED.includes(page) && !currentUser()) { sessionStorage.setItem('vf_next', '#/' + page); go('#/login'); return; }
+    $('view-dash').classList.add('active'); showDash(DASH_ROUTES[page]); window.scrollTo(0, 0); return;
+  }
+  $('view-home').classList.add('active');
+}
+window.addEventListener('hashchange', route);
+document.querySelectorAll('[data-anchor]').forEach((a) => a.addEventListener('click', (e) => {
+  const anchor = a.getAttribute('data-anchor');
+  if (anchor) { e.preventDefault(); go('#/'); setTimeout(() => { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: 'smooth' }); }, 80); }
+}));
+function showDash(name) {
+  document.querySelectorAll('#dashSide button').forEach((b) => b.classList.toggle('active', b.getAttribute('data-dash') === name));
+  ['tts', 'voices', 'clone', 'history', 'tools', 'stock', 'account', 'referral', 'upgrade'].forEach((n) => {
+    const el = $('dash-' + n); if (el) el.style.display = n === name ? 'block' : 'none';
+  });
+  if (name === 'voices') renderLibrary();
+  if (name === 'history') renderHistory();
+  if (name === 'clone') renderProfiles();
+  if (name === 'account') renderAccount();
+  if (name === 'tts') updateStudioCredits();
+}
+
+/* ---------- Auth (local accounts, hashed in this browser) ---------- */
+function users() { try { return JSON.parse(localStorage.getItem('vf_users') || '{}'); } catch (e) { return {}; } }
+function saveUsers(u) { localStorage.setItem('vf_users', JSON.stringify(u)); }
+function currentUser() { return localStorage.getItem('vf_session') || ''; }
+async function sha256(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join(''); }
+async function doRegister() {
+  const u = $('regUser').value.trim(), p1 = $('regPass').value, p2 = $('regPass2').value;
+  const st = $('regStatus');
+  if (!/^[A-Za-z0-9_.-]{3,30}$/.test(u)) { st.textContent = '❌ Username: 3–30 characters, letters, numbers, _ . - only.'; st.className = 'status err'; return; }
+  if (p1.length < 8) { st.textContent = '❌ Password must be at least 8 characters.'; st.className = 'status err'; return; }
+  if (p1 !== p2) { st.textContent = '❌ Passwords do not match.'; st.className = 'status err'; return; }
+  const all = users();
+  if (all[u]) { st.textContent = '❌ That username is already taken on this device.'; st.className = 'status err'; return; }
+  all[u] = { hash: await sha256(u + ':' + p1), created: Date.now() };
+  saveUsers(all);
+  localStorage.setItem('vf_credits_' + u, '20000');
+  localStorage.setItem('vf_session', u);
+  st.textContent = '✅ Account created — 20,000 free credits added!'; st.className = 'status ok';
+  setTimeout(() => { updateAuthUI(); const next = sessionStorage.getItem('vf_next'); sessionStorage.removeItem('vf_next'); const plan = sessionStorage.getItem('vf_plan'); sessionStorage.removeItem('vf_plan'); if (next === '#/upgrade' && plan) { openUpgrade(plan); } else if (next) { go(next); } else { go('#/tts'); } }, 700);
+}
+async function doLogin() {
+  const u = $('loginUser').value.trim(), p = $('loginPass').value;
+  const st = $('loginStatus');
+  const all = users();
+  if (!all[u] || (await sha256(u + ':' + p)) !== all[u].hash) { st.textContent = '❌ Wrong username or password.'; st.className = 'status err'; return; }
+  localStorage.setItem('vf_session', u);
+  st.textContent = '✅ Welcome back!'; st.className = 'status ok';
+  setTimeout(() => { updateAuthUI(); const next = sessionStorage.getItem('vf_next'); sessionStorage.removeItem('vf_next'); go(next || '#/tts'); }, 500);
+}
+function doLogout() { localStorage.removeItem('vf_session'); updateAuthUI(); go('#/'); }
+function googleSoon() { alert('Google sign-in needs a backend and is not wired yet. Please use a username and password for now — it takes 10 seconds.'); }
+function updateAuthUI() {
+  const u = currentUser();
+  $('userChip').style.display = u ? 'flex' : 'none';
+  $('signInBtn').style.display = u ? 'none' : '';
+  if (u) { $('userChipName').textContent = u; $('userChipCredits').textContent = getCredits(); }
+}
+function getCredits() { const u = currentUser(); if (!u) return 0; return parseInt(localStorage.getItem('vf_credits_' + u) || '20000', 10); }
+function setCredits(n) { const u = currentUser(); if (u) localStorage.setItem('vf_credits_' + u, String(n)); }
+function updateStudioCredits() { const el = $('studioCredits'); if (el) el.textContent = currentUser() ? `· ${getCredits().toLocaleString()} credits left` : ''; }
+$('logoutLink').addEventListener('click', (e) => { e.preventDefault(); doLogout(); });
+
+/* ---------- Edge-TTS engine (browser WebSocket, primary) ---------- */
+function tsString() {
+  const d = new Date();
+  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const p = (n) => String(n).padStart(2, '0');
+  return `${days[d.getUTCDay()]} ${months[d.getUTCMonth()]} ${p(d.getUTCDate())} ${d.getUTCFullYear()} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())} GMT+0000 (Coordinated Universal Time)`;
+}
+async function secMsGec() {
+  const ticks = (BigInt(Date.now()) * 10000n + 621355968000000000n).toString();
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ticks + TRUSTED));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+}
+function escXml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+function findHeaderEnd(u8) { for (let i = 0; i + 3 < u8.length; i++) if (u8[i] === 13 && u8[i + 1] === 10 && u8[i + 2] === 13 && u8[i + 3] === 10) return i + 4; return -1; }
+function edgeChunkWS(voice, text, rate, pitch) {
+  return new Promise(async (resolve, reject) => {
+    let gec;
+    try { gec = await secMsGec(); } catch (e) { return reject(new Error('Could not start the voice service (crypto unavailable).')); }
+    const reqId = crypto.randomUUID();
+    const connId = crypto.randomUUID().replace(/-/g, '').toUpperCase();
+    const url = `wss://speech.platform.bing.com/consumer/speech/synthesize/readaloud/edge/v1?TrustedClientToken=${TRUSTED}&Sec-MS-GEC=${gec}&Sec-MS-GEC-Version=1-130.0.2849.68&ConnectionId=${connId}`;
+    let ws;
+    try { ws = new WebSocket(url); } catch (e) { return reject(new Error('This browser could not open the voice connection.')); }
+    ws.binaryType = 'arraybuffer';
+    const parts = [];
+    let done = false;
+    const timer = setTimeout(() => { try { ws.close(); } catch (e) {} reject(new Error('Voice service timed out.')); }, 45000);
+    ws.onopen = () => {
+      const ts = tsString();
+      ws.send(`X-Timestamp:${ts}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}`);
+      const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xmlns:mstts="http://www.w3.org/2001/mstts" xml:lang="en-US"><voice name="${escXml(voice)}"><prosody rate="${escXml(rate)}" pitch="${escXml(pitch)}">${escXml(text)}</prosody></voice></speak>`;
+      ws.send(`X-RequestId:${reqId}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${ts}\r\nPath:ssml\r\n\r\n${ssml}`);
+    };
+    ws.onmessage = (ev) => {
+      if (typeof ev.data === 'string') {
+        if (ev.data.includes('Path:turn.end')) { done = true; clearTimeout(timer); ws.close(); resolve(new Blob(parts, { type: 'audio/mpeg' })); }
+        return;
+      }
+      const u8 = new Uint8Array(ev.data);
+      const idx = findHeaderEnd(u8);
+      if (idx === -1) return;
+      const head = new TextDecoder().decode(u8.subarray(0, idx));
+      if (head.includes('Path:audio')) parts.push(u8.subarray(idx));
+    };
+    ws.onerror = () => { clearTimeout(timer); if (!done) reject(new Error('Could not reach the free voice service from this browser.')); };
+    ws.onclose = () => { clearTimeout(timer); if (!done) { if (parts.length) resolve(new Blob(parts, { type: 'audio/mpeg' })); else reject(new Error('Voice service closed without audio.')); } };
+  });
+}
+async function edgeChunkServer(voice, text, rate, pitch) {
+  const r = await fetch('/api/edge-tts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voice, text, rate, pitch }) });
+  if (!r.ok) { const d = await r.json().catch(() => ({})); throw new Error(d.error || ('Server voice failed (HTTP ' + r.status + ').')); }
+  return await r.blob();
+}
+function splitText(text, max = 850) {
+  const parts = text.split(/(?<=[.!?۔؟\n])\s+/);
+  const out = [];
+  let cur = '';
+  for (const p of parts) {
+    if ((cur + ' ' + p).trim().length > max && cur) { out.push(cur.trim()); cur = p; }
+    else cur = (cur ? cur + ' ' : '') + p;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.length ? out : [text];
+}
+async function synthesizeEdge(voice, text, rate, pitch, onProgress) {
+  const chunks = splitText(text);
+  const blobs = [];
+  for (let i = 0; i < chunks.length; i++) {
+    if (onProgress) onProgress(i + 1, chunks.length);
+    try { blobs.push(await edgeChunkWS(voice, chunks[i], rate, pitch)); }
+    catch (e1) {
+      if (chunks[i].length <= 1000) { blobs.push(await edgeChunkServer(voice, chunks[i], rate, pitch)); }
+      else throw new Error(e1.message + ' (This part was over 1000 characters, so the server fallback could not take it either.)');
+    }
+  }
+  const bufs = await Promise.all(blobs.map((b) => b.arrayBuffer()));
+  return new Blob(bufs, { type: 'audio/mpeg' });
+}
+
+/* ---------- Voices ---------- */
+let edgeVoices = [];
+let selectedVoice = 'en-US-AriaNeural';
+async function loadVoices() {
+  try {
+    const cached = JSON.parse(localStorage.getItem('vf_voices_cache') || 'null');
+    if (cached && Array.isArray(cached.voices) && cached.voices.length && Date.now() - cached.savedAt < 86400000) {
+      edgeVoices = cached.voices; fillVoiceSelects(); renderLibrary();
+    }
+  } catch (e) {}
+  try {
+    const r = await fetch('/api/voices');
+    const d = await r.json();
+    if (Array.isArray(d.voices) && d.voices.length) {
+      edgeVoices = d.voices;
+      try { localStorage.setItem('vf_voices_cache', JSON.stringify({ voices: edgeVoices, savedAt: Date.now() })); } catch (e) {}
+      fillVoiceSelects(); renderLibrary();
+      const lc = $('libCount'); if (lc) lc.textContent = d.count + ' voices loaded (' + (d.source === 'live' ? 'live Microsoft list' : 'curated list — live list was unavailable') + ')';
+    }
+  } catch (e) { /* keep cache */ }
+  if (!edgeVoices.length) { const lc = $('libCount'); if (lc) lc.textContent = 'Voice list could not be loaded — check your connection and refresh.'; }
+}
+function fillVoiceSelects() {
+  const opts = edgeVoices.map((v) => `<option value="${esc(v.ShortName)}">${esc(v.DisplayName || v.ShortName)} (${esc(v.Locale)} · ${esc(v.Gender)})</option>`).join('');
+  const demo = $('demoVoice');
+  if (demo) {
+    const fav = ['en-US-AriaNeural', 'en-US-GuyNeural', 'ur-PK-AsadNeural', 'ur-PK-UzmaNeural', 'en-GB-SoniaNeural', 'en-IN-NeerjaNeural', 'hi-IN-SwaraNeural', 'ar-SA-ZariyahNeural'];
+    demo.innerHTML = edgeVoices.filter((v) => fav.includes(v.ShortName)).map((v) => `<option value="${esc(v.ShortName)}">${esc(v.DisplayName || v.ShortName)} (${esc(v.Locale)})</option>`).join('') || opts;
+    demo.value = 'en-US-AriaNeural';
+  }
+  const st = $('studioVoice');
+  if (st) { st.innerHTML = opts; if (!edgeVoices.find((v) => v.ShortName === selectedVoice)) selectedVoice = edgeVoices[0] ? edgeVoices[0].ShortName : selectedVoice; st.value = selectedVoice; }
+  const langSel = $('libLang');
+  if (langSel) {
+    const langs = [...new Set(edgeVoices.map((v) => v.Locale))].sort();
+    langSel.innerHTML = '<option value="">All languages</option>' + langs.map((l) => `<option value="${esc(l)}">${esc(l)}</option>`).join('');
+  }
+}
+function rateStr() { const v = parseInt($('studioRate').value, 10); return (v >= 0 ? '+' : '') + v + '%'; }
+function pitchStr() { const v = parseInt($('studioPitch').value, 10); return (v >= 0 ? '+' : '') + v + 'Hz'; }
+function rateLabel() { $('rateVal').textContent = $('studioRate').value == 0 ? 'Normal' : $('studioRate').value + '%'; }
+function pitchLabel() { $('pitchVal').textContent = $('studioPitch').value == 0 ? 'Normal' : $('studioPitch').value + ' Hz'; }
+function engineChanged() {
+  const eng = $('studioEngine').value;
+  $('heygenKeyBox').style.display = eng === 'heygen' ? 'block' : 'none';
+  const sel = $('studioVoice');
+  if (eng === 'device') {
+    const vs = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+    sel.innerHTML = vs.length ? vs.map((v, i) => `<option value="device:${i}">${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option value="">No on-device voices found on this phone</option>';
+    if (!vs.length && window.speechSynthesis) speechSynthesis.onvoiceschanged = () => engineChanged();
+  } else if (eng === 'heygen') {
+    sel.innerHTML = '<option value="">Use the HeyGen voice list below</option>';
+  } else { fillVoiceSelects(); }
+}
+
+/* ---------- Demo (homepage, no login) ---------- */
+$('demoText').addEventListener('input', () => { $('demoCount').textContent = $('demoText').value.length; });
+$('demoCount').textContent = $('demoText').value.length;
+async function generateDemo() {
+  const text = $('demoText').value.trim();
+  const st = $('demoStatus'), btn = $('demoGenerate');
+  if (!text) { st.textContent = '❌ Please type some text first.'; st.className = 'status err'; return; }
+  const voice = $('demoVoice').value || 'en-US-AriaNeural';
+  btn.disabled = true; btn.textContent = 'Generating…';
+  st.textContent = '⏳ Generating audio with the free voice engine…'; st.className = 'status';
+  $('demoResult').style.display = 'none';
+  try {
+    const blob = await synthesizeEdge(voice, text, $('demoRate').value === '+0%' ? '+0%' : $('demoRate').value, '+0Hz', (i, n) => { st.textContent = `⏳ Generating part ${i} of ${n}…`; });
+    const url = URL.createObjectURL(blob);
+    $('demoPlayer').src = url;
+    const dl = $('demoDownload'); dl.href = url; dl.setAttribute('download', 'voiceforge-demo.mp3');
+    $('demoResult').style.display = 'block';
+    st.textContent = '✅ Ready! Press play, or download the MP3.'; st.className = 'status ok';
+  } catch (e) {
+    st.textContent = '❌ ' + e.message + ' The free voice service may be busy — please try again in a minute.'; st.className = 'status err';
+  } finally { btn.disabled = false; btn.textContent = 'Generate Audio'; }
+}
+
+/* ---------- Studio ---------- */
+$('studioText').addEventListener('input', () => { $('studioCount').textContent = $('studioText').value.length; });
+function useSample() { $('studioText').value = 'The door stays open. I will not shrink to be kept. This is a story of a house that remembers every voice that ever lived inside it.'; $('studioCount').textContent = $('studioText').value.length; }
+function clearStudio() { $('studioText').value = ''; $('studioCount').textContent = '0'; }
+function heygenKey() { return localStorage.getItem('vf_heygen_key') || ''; }
+function saveHeygenKey() {
+  const k = $('heygenKey').value.trim();
+  if (!k) { $('heygenKeyStatus').textContent = 'Paste your key first.'; return; }
+  localStorage.setItem('vf_heygen_key', k);
+  $('heygenKeyStatus').textContent = '✅ Key saved in this browser only.';
+  loadHeygenVoices();
+}
+async function heygen(path, method, body) {
+  const key = heygenKey();
+  if (!key) throw new Error('Save your HeyGen key first.');
+  const r = await fetch('/api/heygen?path=' + encodeURIComponent(path), {
+    method: method || 'GET',
+    headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-Api-Key': key },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('HeyGen error ' + r.status + ': ' + ((d.error && d.error.message) || d.message || 'request failed'));
+  return d;
+}
+async function loadHeygenVoices(showMine) {
+  try {
+    $('heygenKeyStatus').textContent = '⏳ Loading HeyGen voices…';
+    const [pub, mine] = await Promise.all([heygen('/v3/models/audio/voices?type=public'), heygen('/v3/models/audio/voices')]);
+    const arr = (d) => Array.isArray(d) ? d : (d && Array.isArray(d.data) ? d.data : (d && d.data && Array.isArray(d.data.voices) ? d.data.voices : []));
+    const pubV = arr(pub), myV = arr(mine);
+    const sel = $('heygenVoice');
+    sel.innerHTML = [...pubV.map((v) => ({ ...v, g: 'Public' })), ...myV.map((v) => ({ ...v, g: 'My' }))].map((v) => `<option value="${esc(v.voice_id)}">${esc(v.name || v.voice_id)} (${esc(v.g)} · ${esc(v.language || '')})</option>`).join('') || '<option value="">No HeyGen voices found</option>';
+    $('heygenKeyStatus').textContent = `✅ ${pubV.length} Public + ${myV.length} My HeyGen voices loaded.`;
+    if (showMine) {
+      $('myVoicesList').innerHTML = myV.length ? myV.map((v) => `<div class="voice" style="cursor:default"><b>${esc(v.name || v.voice_id)}</b><div class="muted">${esc(v.language || '')} · ${esc(v.status || '')} · ${esc(v.voice_id)}</div>${v.preview_audio_url ? `<audio controls preload="none" src="${esc(v.preview_audio_url)}" style="width:100%"></audio>` : ''}</div>`).join('') : '<p class="muted">No cloned voices yet — create one above.</p>';
+    }
+  } catch (e) { $('heygenKeyStatus').textContent = '❌ ' + e.message; }
+}
+async function generateStudio() {
+  const text = $('studioText').value.trim();
+  const st = $('studioStatus'), btn = $('studioGenerate');
+  if (!text) { st.textContent = '❌ Please write some text first.'; st.className = 'status err'; return; }
+  if (text.length > MAX_CHARS) { st.textContent = `❌ Text is over ${MAX_CHARS} characters.`; st.className = 'status err'; return; }
+  const engine = $('studioEngine').value;
+  btn.disabled = true; btn.textContent = 'Generating…';
+  $('studioResult').style.display = 'none';
+  try {
+    if (engine === 'device') {
+      const ok = await speakOnDevice(text);
+      if (ok) { st.textContent = '✅ Played on your device. On-device audio cannot be downloaded as MP3.'; st.className = 'status ok'; addHistory(text, 'On-device voice', 0, 'device'); }
+      else { st.textContent = '❌ On-device speech did not play on this phone.'; st.className = 'status err'; }
+      return;
+    }
+    if (engine === 'heygen') {
+      const vid = $('heygenVoice').value;
+      if (!vid) throw new Error('Load your HeyGen voices and pick one first.');
+      if (text.length > getCredits()) throw new Error('Not enough credits for this text (' + text.length + ' characters).');
+      st.textContent = '⏳ Generating with HeyGen…'; st.className = 'status';
+      const d = await heygen('/v3/models/audio/tts', 'POST', { model: 'heygen-voice-1-turbo-free', voice_id: vid, text });
+      const payload = d.data || d;
+      if (!payload.audio_url) throw new Error('HeyGen did not return an audio URL.');
+      $('studioPlayer').src = payload.audio_url;
+      const dl = $('studioDownload'); dl.href = payload.audio_url; dl.setAttribute('download', 'voiceforge-heygen.wav');
+      $('studioMeta').textContent = `✅ Ready! Voice: ${vid} · Duration: ${payload.duration ? payload.duration.toFixed(1) + ' sec' : '?'} · Characters: ${text.length}`;
+      $('studioResult').style.display = 'block';
+      setCredits(getCredits() - text.length); updateStudioCredits(); updateAuthUI();
+      addHistory(text, 'HeyGen ' + vid, text.length, 'heygen');
+      st.textContent = '✅ Audio ready! The link is temporary — download it now.'; st.className = 'status ok';
+      return;
+    }
+    // Edge-TTS (default)
+    if (text.length > getCredits()) { st.textContent = `❌ Not enough credits — this text needs ${text.length} credits, you have ${getCredits()}.`; st.className = 'status err'; return; }
+    const voice = $('studioVoice').value || selectedVoice;
+    selectedVoice = voice;
+    st.textContent = '⏳ Generating audio…'; st.className = 'status';
+    const blob = await synthesizeEdge(voice, text, rateStr(), pitchStr(), (i, n) => { st.textContent = `⏳ Generating part ${i} of ${n}…`; });
+    const url = URL.createObjectURL(blob);
+    $('studioPlayer').src = url;
+    const dl = $('studioDownload'); dl.href = url; dl.setAttribute('download', 'voiceforge-' + voice.replace(/[^a-z0-9]+/gi, '-') + '.mp3');
+    $('studioMeta').textContent = `✅ Ready! Voice: ${voice} · Characters: ${text.length} · Size: ${(blob.size / 1024).toFixed(0)} KB`;
+    $('studioResult').style.display = 'block';
+    setCredits(getCredits() - text.length); updateStudioCredits(); updateAuthUI();
+    addHistory(text, voice, text.length, 'edge');
+    st.textContent = '✅ Audio ready! Listen below or download the MP3.'; st.className = 'status ok';
+  } catch (e) {
+    st.textContent = '❌ ' + e.message; st.className = 'status err';
+  } finally { btn.disabled = false; btn.textContent = 'Generate Audio'; }
+}
+function speakOnDevice(text) {
+  return new Promise((resolve) => {
+    if (!('speechSynthesis' in window)) return resolve(false);
+    const sel = $('studioVoice').value || '';
+    const vs = speechSynthesis.getVoices();
+    const u = new SpeechSynthesisUtterance(text);
+    if (sel.startsWith('device:')) { const v = vs[parseInt(sel.slice(7), 10)]; if (v) u.voice = v; }
+    u.rate = 1 + parseInt($('studioRate').value, 10) / 100;
+    u.pitch = 1 + parseInt($('studioPitch').value, 10) / 100;
+    u.onend = () => resolve(true);
+    u.onerror = () => resolve(false);
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+    setTimeout(() => resolve(true), Math.min(30000, 3000 + text.length * 60));
+  });
+}
+
+/* ---------- History & profiles ---------- */
+function histKey() { return 'vf_history_' + (currentUser() || 'guest'); }
+function addHistory(text, voice, chars, engine) {
+  try {
+    const h = JSON.parse(localStorage.getItem(histKey()) || '[]');
+    h.unshift({ date: new Date().toISOString(), text: text.slice(0, 200), voice, chars, engine });
+    localStorage.setItem(histKey(), JSON.stringify(h.slice(0, 20)));
+  } catch (e) {}
+}
+function renderHistory() {
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem(histKey()) || '[]'); } catch (e) {}
+  $('historyList').innerHTML = h.length ? `<table><tr><th>Date</th><th>Voice</th><th>Chars</th><th>Text</th><th></th></tr>${h.map((x, i) => `<tr><td>${esc(new Date(x.date).toLocaleString())}</td><td>${esc(x.voice)}</td><td>${x.chars}</td><td>${esc(x.text)}…</td><td><button class="btn outline small" onclick="regenHistory(${i})">Re-generate</button></td></tr>`).join('')}</table>` : '<p class="muted">No generations yet. Make your first one in the Studio.</p>';
+}
+function regenHistory(i) {
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem(histKey()) || '[]'); } catch (e) {}
+  if (!h[i]) return;
+  $('studioText').value = h[i].text; $('studioCount').textContent = h[i].text.length;
+  showDash('tts');
+}
+function profilesKey() { return 'vf_profiles_' + (currentUser() || 'guest'); }
+function getProfiles() { try { return JSON.parse(localStorage.getItem(profilesKey()) || '[]'); } catch (e) { return []; } }
+function renderProfiles() {
+  const ps = getProfiles();
+  $('profileList').innerHTML = ps.length ? ps.map((p, i) => `<div class="voice" style="cursor:default"><b>${esc(p.name)}</b><div class="muted">${esc(p.voice)} · Speed ${esc(p.rate)} · Pitch ${esc(p.pitch)}</div><div style="margin-top:8px"><button class="btn outline small" onclick="loadProfile(${i})">Load in Studio</button> <button class="btn outline small" onclick="delProfile(${i})">Delete</button></div></div>`).join('') : '<p class="muted">No voice profiles yet. Generate audio in the Studio, then tap “★ Save as Voice Profile”.</p>';
+}
+function saveCurrentProfile() {
+  const name = prompt('Profile name (e.g. My Urdu Narrator):');
+  if (!name) return;
+  const ps = getProfiles();
+  ps.push({ name: name.trim(), voice: $('studioVoice').value || selectedVoice, rate: rateStr(), pitch: pitchStr() });
+  localStorage.setItem(profilesKey(), JSON.stringify(ps));
+  alert('Voice profile saved: ' + name.trim());
+  renderProfiles();
+}
+function loadProfile(i) { const p = getProfiles()[i]; if (!p) return; selectedVoice = p.voice; $('studioEngine').value = 'edge'; engineChanged(); setTimeout(() => { $('studioVoice').value = p.voice; }, 100); showDash('tts'); }
+function delProfile(i) { const ps = getProfiles(); ps.splice(i, 1); localStorage.setItem(profilesKey(), JSON.stringify(ps)); renderProfiles(); }
+
+/* ---------- Voice Library ---------- */
+function renderLibrary() {
+  const grid = $('libGrid'); if (!grid) return;
+  const q = ($('libSearch') ? $('libSearch').value : '').trim().toLowerCase();
+  const lang = $('libLang') ? $('libLang').value : '';
+  const g = $('libGender') ? $('libGender').value : '';
+  const list = edgeVoices.filter((v) => {
+    if (lang && v.Locale !== lang) return false;
+    if (g && v.Gender !== g) return false;
+    if (q && !((v.DisplayName || '') + ' ' + v.ShortName + ' ' + v.Locale).toLowerCase().includes(q)) return false;
+    return true;
+  }).slice(0, 60);
+  grid.innerHTML = list.length ? list.map((v) => `<div class="voice ${selectedVoice === v.ShortName ? 'sel' : ''}" onclick="pickVoice('${esc(v.ShortName)}')">
+    <b>${esc(v.DisplayName || v.ShortName)}</b>
+    <div class="muted">${esc(v.Locale)} · ${esc(v.Gender)} · ${esc(v.VoiceType || 'Standard')}</div>
+    <div style="margin-top:8px"><button class="btn outline small" onclick="event.stopPropagation();previewVoice('${esc(v.ShortName)}', this)">▶ Preview</button>
+    <span class="muted" style="font-size:11px">${selectedVoice === v.ShortName ? '✓ Selected' : ''}</span></div>
+  </div>`).join('') : '<p class="muted">No voice matches. Clear the search or filter.</p>';
+  const lc = $('libCount'); if (lc && edgeVoices.length) lc.textContent = list.length + ' shown / ' + edgeVoices.length + ' voices';
+}
+function pickVoice(name) { selectedVoice = name; const s = $('studioVoice'); if (s) s.value = name; renderLibrary(); showDash('tts'); }
+async function previewVoice(name, btn) {
+  const old = btn.textContent; btn.textContent = '⏳…'; btn.disabled = true;
+  try {
+    const blob = await synthesizeEdge(name, 'Hello, this is a short preview of this voice.', '+0%', '+0Hz');
+    const a = new Audio(URL.createObjectURL(blob)); a.play();
+    btn.textContent = '▶ Playing…'; setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 4000);
+  } catch (e) { btn.textContent = old; btn.disabled = false; alert('Preview failed: ' + e.message); }
+}
+
+/* ---------- Voice cloning (HeyGen, own voice only) ---------- */
+async function createClone() {
+  const st = $('cloneStatus');
+  const name = $('cloneName').value.trim();
+  const file = $('cloneFile').files[0];
+  if (!heygenKey()) { st.textContent = '❌ Save your HeyGen key first (in the Studio, HeyGen engine).'; st.className = 'status err'; return; }
+  if (!name) { st.textContent = '❌ Give your clone a name.'; st.className = 'status err'; return; }
+  if (!file) { st.textContent = '❌ Choose a recording of your own voice (1–3 minutes, clear audio).'; st.className = 'status err'; return; }
+  st.textContent = '⏳ Uploading your recording to HeyGen…'; st.className = 'status';
+  try {
+    const fd = new FormData();
+    fd.append('name', name);
+    fd.append('mode', 'instant');
+    fd.append('file', file);
+    const r = await fetch('/api/heygen?path=' + encodeURIComponent('/v3/models/audio/voices'), {
+      method: 'POST', headers: { 'X-Api-Key': heygenKey() }, body: fd,
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('HeyGen error ' + r.status + ': ' + ((d.error && d.error.message) || d.message || 'upload failed'));
+    const payload = d.data || d;
+    st.textContent = '✅ Clone submitted! Voice ID: ' + (payload.voice_id || payload.id || '—') + ' — it takes a few minutes to become ACTIVE. Refresh My HeyGen Voices to check.'; st.className = 'status ok';
+    loadHeygenVoices(true);
+  } catch (e) { st.textContent = '❌ ' + e.message; st.className = 'status err'; }
+}
+
+/* ---------- YouTube tools ---------- */
+function ytId(input) {
+  if (!input) return null;
+  const s = String(input).trim();
+  const m = s.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([A-Za-z0-9_-]{11})/);
+  if (m) return m[1];
+  if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  return null;
+}
+function toolTab(t) {
+  ['thumb', 'trans', 'data', 'down', 'mp3'].forEach((x) => {
+    $('tab' + x.charAt(0).toUpperCase() + x.slice(1)).classList.toggle('active', x === t);
+    $('tool' + x.charAt(0).toUpperCase() + x.slice(1)).style.display = x === t ? 'block' : 'none';
+  });
+}
+const THUMBS = [
+  ['MAX Full HD', 'maxresdefault', '1280 × 720'], ['SD Standard', 'sddefault', '640 × 480'],
+  ['HQ High', 'hqdefault', '480 × 360'], ['MQ Medium', 'mqdefault', '320 × 180'], ['Small', 'default', '120 × 90'],
+];
+function getThumbs() {
+  const id = ytId($('toolUrl').value);
+  const st = $('thumbStatus'), grid = $('thumbGrid');
+  if (!id) { st.textContent = '❌ Paste a valid YouTube video link first.'; st.className = 'status err'; return; }
+  grid.innerHTML = THUMBS.map(([label, key, size]) => {
+    const url = `https://i.ytimg.com/vi/${id}/${key}.jpg`;
+    return `<div class="thumb"><img src="${url}" alt="${label} thumbnail" loading="lazy" onerror="this.style.opacity=.3"><div><b>${label}</b><br><span class="muted">${size}</span><br><button class="btn outline small" style="margin-top:6px" onclick="downloadThumb('${url}','${id}-${key}.jpg','jpg')">JPG</button> <button class="btn outline small" style="margin-top:6px" onclick="downloadThumb('${url}','${id}-${key}.webp','webp')">WEBP</button></div></div>`;
+  }).join('');
+  st.textContent = '✅ Thumbnails ready — tap JPG or WEBP to download.'; st.className = 'status ok';
+}
+async function downloadThumb(url, filename, format) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('fetch failed');
+    const blob = await r.blob();
+    if (format === 'webp') {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = URL.createObjectURL(blob); });
+      const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext('2d').drawImage(img, 0, 0);
+      const out = await new Promise((res) => c.toBlob(res, 'image/webp', 0.92));
+      if (!out) throw new Error('webp convert failed');
+      triggerDownload(URL.createObjectURL(out), filename);
+    } else { triggerDownload(URL.createObjectURL(blob), filename); }
+  } catch (e) { window.open(url, '_blank'); }
+}
+function triggerDownload(href, filename) { const a = document.createElement('a'); a.href = href; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); }
+let lastTranscript = null;
+async function getTranscript() {
+  const id = ytId($('toolUrl').value);
+  const st = $('transStatus');
+  if (!id) { st.textContent = '❌ Paste a valid YouTube video link first.'; st.className = 'status err'; return; }
+  st.textContent = '⏳ Fetching transcript…'; st.className = 'status';
+  $('transText').style.display = 'none'; $('transBtns').style.display = 'none';
+  try {
+    const r = await fetch(`/api/transcript?url=${encodeURIComponent($('toolUrl').value)}&lang=${encodeURIComponent($('transLang').value)}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    lastTranscript = d;
+    const showTs = $('transTs').checked;
+    $('transText').textContent = showTs ? d.segments.map((s) => `[${Math.floor(s.start / 60)}:${String(Math.floor(s.start % 60)).padStart(2, '0')}] ${s.text}`).join('\n') : d.text;
+    $('transText').style.display = 'block'; $('transBtns').style.display = 'flex';
+    st.textContent = `✅ Transcript ready — ${d.segments.length} lines (${d.lang}).`; st.className = 'status ok';
+  } catch (e) { st.textContent = '❌ ' + e.message; st.className = 'status err'; }
+}
+function copyTranscript() { if (!lastTranscript) return; navigator.clipboard.writeText($('transText').textContent).then(() => { $('transStatus').textContent = '✅ Copied.'; $('transStatus').className = 'status ok'; }); }
+function downloadTranscript(kind) {
+  if (!lastTranscript) return;
+  const blob = new Blob([kind === 'srt' ? lastTranscript.srt : lastTranscript.text], { type: 'text/plain' });
+  triggerDownload(URL.createObjectURL(blob), `transcript-${lastTranscript.videoId}.${kind}`);
+}
+async function getVideoInfo() {
+  const st = $('dataStatus'), box = $('dataBox');
+  if (!ytId($('toolUrl').value)) { st.textContent = '❌ Paste a valid YouTube video link first.'; st.className = 'status err'; return; }
+  st.textContent = '⏳ Reading video data…'; st.className = 'status'; box.innerHTML = '';
+  try {
+    const r = await fetch(`/api/video-info?url=${encodeURIComponent($('toolUrl').value)}`);
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    const fmt = (n) => n === null || n === undefined ? '—' : Number(n).toLocaleString();
+    const earn = d.views ? `Rough earnings estimate: $${(d.views / 1000 * 0.5).toFixed(0)} – $${(d.views / 1000 * 3).toFixed(0)} (at $0.50–$3 per 1,000 views — a rough range only, real earnings depend on CPM, region and ads)` : '';
+    box.innerHTML = `<div class="card" style="padding:18px">
+      <h3 style="margin-top:0">${esc(d.title)}</h3>
+      <p class="muted">Channel: ${esc(d.channel || '—')}</p>
+      <table style="margin-top:10px"><tr><th>Views</th><td>${fmt(d.views)}</td></tr>
+      <tr><th>Likes</th><td>${fmt(d.likes)}</td></tr>
+      <tr><th>Comments</th><td>${fmt(d.comments)}</td></tr>
+      <tr><th>Published</th><td>${esc(d.publishedAt ? new Date(d.publishedAt).toLocaleDateString() : '—')}</td></tr>
+      <tr><th>Tags</th><td>${(d.tags || []).length ? esc(d.tags.join(', ')) : '—'}</td></tr></table>
+      ${earn ? `<p class="tiny" style="margin-top:10px">${earn}</p>` : ''}
+      ${d.note ? `<p class="tiny" style="margin-top:10px">${esc(d.note)}</p>` : ''}
+      <p class="tiny" style="margin-top:10px"><a href="https://www.youtube.com/watch?v=${esc(d.videoId)}" target="_blank" rel="noopener" style="color:var(--pink)">Open on YouTube →</a></p>
+    </div>`;
+    st.textContent = '✅ Video data loaded.'; st.className = 'status ok';
+  } catch (e) { st.textContent = '❌ ' + e.message; st.className = 'status err'; }
+}
+async function getCobalt(kind) {
+  const st = $(kind === 'audio' ? 'mp3Status' : 'downStatus');
+  const box = $(kind === 'audio' ? 'mp3Box' : 'downBox');
+  if (!ytId($('toolUrl').value)) { st.textContent = '❌ Paste a valid YouTube video link first.'; st.className = 'status err'; return; }
+  st.textContent = '⏳ Asking the download service…'; st.className = 'status'; box.innerHTML = '';
+  try {
+    const r = await fetch('/api/cobalt', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: $('toolUrl').value.trim(), kind }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error || ('HTTP ' + r.status));
+    box.innerHTML = `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Download ${kind === 'audio' ? 'MP3' : 'Video'} →</a>`;
+    st.textContent = '✅ Download link ready.'; st.className = 'status ok';
+  } catch (e) {
+    const detail = 'Video download needs a backend server with a download-service key. The free public service now requires an API key, so this site cannot fetch the file — nothing is faked here. Thumbnail, transcript and video info above work without it.';
+    box.innerHTML = `<div class="card" style="padding:18px"><h3 style="margin-top:0">Download not available yet</h3><p class="muted">${detail}</p><p class="tiny" style="margin-top:8px">Note: downloading YouTube videos may also breach YouTube\u2019s terms — that is why this tool stays honest instead of pretending to work.</p></div>`;
+    st.textContent = 'Download is not available yet — see the note above.'; st.className = 'status err';
+  }
+}
+
+/* ---------- Stock Videos (Pexels, your own key) ---------- */
+function savePexelsKey() {
+  const k = $('pexelsKey').value.trim();
+  if (!k) { $('pexelsStatus').textContent = 'Paste your key first.'; return; }
+  localStorage.setItem('vf_pexels_key', k);
+  $('pexelsStatus').textContent = '✅ Pexels key saved in this browser only.';
+}
+async function searchPexels() {
+  const key = localStorage.getItem('vf_pexels_key') || $('pexelsKey').value.trim();
+  const q = $('pexelsQuery').value.trim();
+  const st = $('pexelsStatus'), grid = $('pexelsGrid');
+  if (!key) { st.textContent = '❌ Paste your free Pexels API key first (get one at pexels.com/api).'; st.className = 'status err'; return; }
+  if (!q) { st.textContent = '❌ Type something to search for.'; st.className = 'status err'; return; }
+  st.textContent = '⏳ Searching Pexels…'; st.className = 'status';
+  try {
+    const r = await fetch(`https://api.pexels.com/videos/search?query=${encodeURIComponent(q)}&per_page=8`, { headers: { Authorization: key } });
+    if (!r.ok) throw new Error('Pexels error ' + r.status + ' — check your key.');
+    const d = await r.json();
+    const videos = d.videos || [];
+    if (!videos.length) { grid.innerHTML = ''; st.textContent = 'No stock videos found for that search.'; st.className = 'status'; return; }
+    grid.innerHTML = videos.map((v) => {
+      const f = (v.video_files || []).filter((x) => x.width >= 1280).sort((a, b) => a.width - b.width)[0] || (v.video_files || [])[0];
+      return `<div class="voice" style="cursor:default"><video src="${esc(f ? f.link : '')}" poster="${esc(v.image || '')}" controls preload="none" style="width:100%;border-radius:10px"></video><b>${esc(v.user ? v.user.name : 'Pexels')}</b><div class="muted">${v.duration ? v.duration + ' sec' : ''} · ${esc(v.url || '')}</div>${f ? `<a href="${esc(f.link)}" target="_blank" rel="noopener"><button class="btn outline small" style="margin-top:8px">Download MP4 (${f.width}×${f.height})</button></a>` : ''}</div>`;
+    }).join('');
+    st.textContent = `✅ ${videos.length} stock videos found.`; st.className = 'status ok';
+  } catch (e) { st.textContent = '❌ ' + e.message; st.className = 'status err'; }
+}
+
+/* ---------- Account ---------- */
+function renderAccount() {
+  const u = currentUser();
+  $('accUser').textContent = u || '—';
+  $('accCredits').textContent = getCredits().toLocaleString();
+}
+function goUpgrade() { openUpgrade('Pro'); }
+
+/* ---------- Init ---------- */
+$('marqueeTrack').innerHTML = [...PLATFORMS, ...PLATFORMS].map((p) => `<span>${esc(p)}</span>`).join('<span style="color:var(--muted2)">•</span>');
+renderPlans();
+renderFaq();
+showReview();
+updateAuthUI();
+$('heygenKey').value = heygenKey();
+if (heygenKey()) $('heygenKeyStatus').textContent = '✅ Key saved in this browser.';
+$('pexelsKey').value = localStorage.getItem('vf_pexels_key') || '';
+if (window.speechSynthesis) speechSynthesis.getVoices();
+loadVoices();
+route();
+</script>
+</body>
+</html>
